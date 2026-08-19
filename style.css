@@ -1,0 +1,61 @@
+:root {
+  --bg: #f5f7fa;
+  --card: #ffffff;
+  --text: #1e293b;
+  --accent: #4f46e5;
+  --border: #e2e8f0;
+}
+body.dark {
+  --bg: #0f172a;
+  --card: #1e293b;
+  --text: #e2e8f0;
+  --accent: #818cf8;
+  --border: #334155;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+body { background: var(--bg); color: var(--text); transition: 0.3s; }
+
+.container { max-width: 900px; margin: 20px auto; padding: 20px; }
+
+header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+#theme-toggle { font-size: 1.5rem; background: none; border: none; cursor: pointer; }
+
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-bottom: 20px; }
+.stat-card { background: var(--card); padding: 15px; border-radius: 10px; text-align: center; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+.stat-card.pending { border-left: 4px solid #f59e0b; }
+.stat-card.completed { border-left: 4px solid #10b981; }
+
+#task-form, .controls { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr auto; gap: 10px; margin-bottom: 20px; }
+.controls { grid-template-columns: 2fr 1fr 1fr; }
+
+input, select, button {
+  padding: 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--card); color: var(--text);
+}
+button { background: var(--accent); color: white; border: none; cursor: pointer; transition: 0.2s; }
+button:hover { opacity: 0.9; transform: translateY(-2px); }
+
+#task-list { list-style: none; }
+.task-item {
+  background: var(--card); padding: 15px; margin-bottom: 10px; border-radius: 10px;
+  display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  transition: 0.3s;
+}
+.task-item:hover { transform: translateX(5px); }
+.task-info { flex: 1; }
+.task-info.completed h3 { text-decoration: line-through; opacity: 0.6; }
+.task-meta { font-size: 0.85rem; opacity: 0.8; margin-top: 5px; }
+.priority-High { border-left: 4px solid #ef4444; }
+.priority-Medium { border-left: 4px solid #f59e0b; }
+.priority-Low { border-left: 4px solid #10b981; }
+
+.task-actions button { margin-left: 5px; padding: 8px 12px; font-size: 0.9rem; }
+.btn-complete { background: #10b981; }
+.btn-edit { background: #3b82f6; }
+.btn-delete { background: #ef4444; }
+
+@media(max-width: 768px) {
+  #task-form, .controls { grid-template-columns: 1fr; }
+  .stats { grid-template-columns: 1fr; }
+  .task-item { flex-direction: column; align-items: flex-start; }
+}
